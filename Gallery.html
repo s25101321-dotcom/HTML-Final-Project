@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Gallery</title>
+        <style>
+        .wrapper {
+            width: 1500px;
+            height: auto;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.3); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
+        }
+            body {
+                background-color: #FFA500;
+                color: #000;
+                font-family: Courier;
+                font-size: 20px;
+                text-align: center;
+                margin: 0;
+                min-height: 100vh;
+                background: linear-gradient(to bottom, #FFA500, #f47c3c);
+            }
+            h1 {
+                padding: 20px;
+                font-size: 55px;
+            }
+            h2 {
+                color: #ffffff;
+                font-style: italic;
+                padding: 20px;
+                font-size: 25px;
+            }
+            p {
+                font-family: 'Comic Sans MS', Times, serif;
+                font-size: 20px;
+            }
+            a {
+                text-decoration: none;
+                color: #000;
+                font-weight: bold;
+                padding: 10px;
+                margin: 5px;
+                border: 2px solid black;
+                display: inline-block;
+            }
+            a:hover {
+                background-color: #c0c0c0;
+            }
+            a:visited {
+                color: white;
+            }
+            .image-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 16px;
+                max-width: 900px;
+                margin: 20px auto;
+                padding: 0 16px;
+            }
+            .image-grid img {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+                border-radius: 12px;
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+                cursor: pointer; /* Shows hand cursor on hover */
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+            }
+            .image-grid img:hover {
+                transform: scale(1.04);
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+            }
+
+            /* Lightbox popup */
+            .lightbox {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background-color: rgba(0, 0, 0, 0.8);
+                backdrop-filter: blur(5px);
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+                z-index: 1000;
+            }
+            .lightbox.open {
+                display: flex;
+            }
+            .lightbox-box {
+                position: relative;
+                max-width: 700px;
+                width: 100%;
+                background-color: rgba(255, 255, 255, 0.92);
+                border-radius: 14px;
+                padding: 16px;
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            }
+            .lightbox-box img {
+                width: 100%;
+                max-height: 70vh;
+                object-fit: contain;
+                border-radius: 8px;
+                display: block;
+            }
+            .lightbox-caption {
+                margin: 12px 0 4px;
+                font-style: italic;
+                color: #000;
+            }
+            .close-btn,
+            .nav-btn {
+                position: absolute;
+                border: none;
+                background-color: rgba(0, 0, 0, 0.65);
+                color: white;
+                cursor: pointer;
+                font-size: 20px;
+            }
+            .close-btn:hover,
+            .nav-btn:hover {
+                background-color: #000;
+            }
+            .close-btn {
+                top: 8px;
+                right: 8px;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+            }
+            .nav-btn {
+                top: 45%;
+                transform: translateY(-50%);
+                padding: 10px 14px;
+                border-radius: 8px;
+            }
+            .prev-btn { left: 8px; }
+            .next-btn { right: 8px; }
+        </style>
+    </head>
+    <body>
+        <div class="wrapper"> 
+        <h1>See The Stories Being Told</h1>
+
+        <a href="Homepage.html">Homepage</a>
+        <a href="Author.html">Author</a>
+        <a href="Gallery.html">Gallery</a>
+        <a href="Contacts.html">Contacts</a>
+
+        <h2>Here are some of my sketches that I would like to share with everyone!</h2>
+
+        <div class="image-grid">
+            <img src="img/1.png" alt="Rockstar"> 
+            <img src="img/2.png" alt="Cutie">
+            <img src="img/3.png" alt="Hua Cheng">
+            <img src="img/4.png" alt="Hua Cheng 2">
+            <img src="img/5.png" alt="Xie Lian">
+            <img src="img/6.png" alt="Consort Yu">
+            <img src="img/7.png" alt="Prince Ali">
+            <img src="img/8.png" alt="Emo Boy">
+            <img src="img/9.png" alt="Zuko">
+            <img src="img/10.png" alt="Aang">
+            <img src="img/11.png" alt="Katara">
+            <img src="img/12.png" alt="Val">
+            <img src="img/13.png" alt="Val and Chan">
+            <img src="img/14.png" alt="Prince Ali (remake)">
+            <img src="img/15.png" alt="Yuki">
+            <img src="img/16.png" alt="Usagi">
+            <img src="img/17.png" alt="Sasuke">
+            <img src="img/18.png" alt="Random Boy">
+            <img src="img/19.png" alt="Val 2">
+            <img src="img/20.png" alt="Chan 2">
+            <img src="img/21.png" alt="Thranduil">
+            <img src="img/22.png" alt="Bard">
+        </div>
+
+        <!-- Lightbox Modal -->
+        <div class="lightbox" id="lightbox">
+            <div class="lightbox-box">
+                <button class="close-btn" id="closeBtn">&times;</button>
+                <button class="nav-btn prev-btn" id="prevBtn">&#10094;</button>
+                <img id="lightboxImg" src="" alt="">
+                <button class="nav-btn next-btn" id="nextBtn">&#10095;</button>
+                <p class="lightbox-caption" id="lightboxCaption"></p>
+            </div>
+        </div>
+        </div>
+
+        <script>
+            const images = Array.from(document.querySelectorAll('.image-grid img'));
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const closeBtn = document.getElementById('closeBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            let currentIndex = 0;
+
+            function openLightbox(index) {
+                currentIndex = (index + images.length) % images.length;
+                lightboxImg.src = images[currentIndex].src;
+                lightboxImg.alt = images[currentIndex].alt;
+                lightboxCaption.textContent = images[currentIndex].alt;
+                lightbox.classList.add('open');
+            }
+
+            images.forEach((img, index) => {
+                img.addEventListener('click', () => openLightbox(index));
+            });
+
+            closeBtn.addEventListener('click', () => lightbox.classList.remove('open'));
+            prevBtn.addEventListener('click', () => openLightbox(currentIndex - 1));
+            nextBtn.addEventListener('click', () => openLightbox(currentIndex + 1));
+
+            // Close when clicking outside the image box
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) lightbox.classList.remove('open');
+            });
+
+            // Keyboard support
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('open')) return;
+                if (e.key === 'Escape') lightbox.classList.remove('open');
+                if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+                if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+            });
+        </script>
+    </body>
+</html>
